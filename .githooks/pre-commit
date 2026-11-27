@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if command -v clang-format >/dev/null 2>&1; then
+  format=(clang-format)
+else
+  format=(xcrun clang-format)
+fi
+
+staged=$(mktemp)
+formatted=$(mktemp)
+trap 'rm -f "$staged" "$formatted"' EXIT
+
+git diff --cached --name-only --diff-filter=ACMR -z -- '*.c' '*.h' '*.js' |
+  while IFS= read -r -d '' file; do
+    git show ":$file" >"$staged"
+    "${format[@]}" --assume-filename="$file" <"$staged" >"$formatted"
+    cmp -s "$staged" "$formatted" && continue
+    mode=$(git ls-files --stage -- "$file" | cut -d' ' -f1)
+    git update-index --cacheinfo "$mode,$(git hash-object -w "$formatted"),$file"
+    "${format[@]}" -i "$file"
+  done

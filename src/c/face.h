@@ -2,48 +2,51 @@
 #include <pebble.h>
 
 #define MAX_EVENTS 10
-#define NAME_LEN 128
+#define EVENT_NAME_SIZE 128
 
 enum { THEME_DARK, THEME_LIGHT };
-enum { BATT_WATCH, BATT_PHONE };
+enum { BATTERY_SOURCE_WATCH, BATTERY_SOURCE_PHONE };
+enum { WEATHER_UNKNOWN = 8, WEATHER_CONDITION_COUNT };
+#define PHONE_BATTERY_UNKNOWN -1
+#define STEPS_UNKNOWN -1
 
 typedef struct {
   int32_t start;
   int32_t end;
   bool all_day;
-  char name[NAME_LEN];
+  char name[EVENT_NAME_SIZE];
 } FaceEvent;
 
 typedef struct {
   bool have_weather;
-  char temp[12];
-  int8_t cond;
-  int32_t rise;
-  int32_t set;
-  char place[8];
-  char tz[12];
+  char temperature[12];
+  int8_t condition;
+  int32_t sunrise;
+  int32_t sunset;
+  char airport[8];
+  char timezone[12];
 } PhoneInfo;
 
 typedef struct {
   PhoneInfo info;
-  uint8_t nev;
-  FaceEvent ev[MAX_EVENTS];
+  uint8_t event_count;
+  FaceEvent events[MAX_EVENTS];
 } PhoneData;
 
 typedef struct {
-  time_t now_t;
-  struct tm now;
+  time_t now;
+  struct tm local_time;
   int steps;
-  int battery;
+  int battery_percent;
   bool charging;
   bool connected;
-  bool quiet;
-  int unobstructed_h;
+  bool quiet_time;
+  int visible_height;
   uint8_t theme;
-  bool week;
-  uint8_t batt_src;
-  int phone_batt;
-  const PhoneData *ph;
+  bool show_week;
+  uint8_t battery_source;
+  int phone_battery_percent;
+  const PhoneData *phone;
 } FaceState;
 
-void face_render(GContext *ctx, const FaceState *st);
+void face_render(GContext *context, const FaceState *state);

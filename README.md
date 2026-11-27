@@ -25,6 +25,7 @@ Built for Pebble Time 2 (emery). Weather and calendar come from the Pebble app, 
 ```sh
 npm run build    # build/progressring.pbw
 npm run shots    # screenshots/ from the data in tools/shots.json
+npm run generate # src/c/font.[ch] and src/c/assets.[ch], formatted
 npm run publish  # upload the built app to the Pebble appstore
 ```
 
@@ -34,7 +35,7 @@ Generated sources are committed; regenerate them only when their inputs change:
 | --- | --- | --- |
 | `tools/gen_font.py` | `src/c/font.[ch]` | `tools/ter-u14n.bdf` |
 | `tools/gen_assets.py` | `src/c/assets.[ch]` | `tools/icons.json` |
-| `tools/gen_airports.py` | `src/pkjs/airports.js` | OurAirports data |
+| `tools/gen_airports.py` | `src/pkjs/airports.json` | OurAirports data |
 
 ## Credits
 

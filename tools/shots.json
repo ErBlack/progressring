@@ -1,8 +1,8 @@
 {
   "gif": {
-    "frames": 30, "step_min": 48, "delay_ms": 250,
-    "temp": "18°C", "cond": 0, "rise": "06:40", "set": "19:50",
-    "place": "LIS", "tz": "UTC+1",
+    "frames": 30, "step_minutes": 48, "delay_ms": 250,
+    "temperature": "18°C", "condition": 0, "sunrise": "06:40", "sunset": "19:50",
+    "airport": "LIS", "timezone": "UTC+1",
     "steps": 14000, "battery": [100, 42],
     "events": [
       {"name": "Morning run", "start": "06:15", "end": "07:30"},
@@ -17,8 +17,8 @@
   "shots": [
     {
       "time": "09:41", "light": true,
-      "temp": "21°C", "cond": 0, "rise": "06:12", "set": "20:48",
-      "place": "LIS", "tz": "UTC+1",
+      "temperature": "21°C", "condition": 0, "sunrise": "06:12", "sunset": "20:48",
+      "airport": "LIS", "timezone": "UTC+1",
       "steps": 2140, "battery": 86,
       "events": [
         {"name": "Team standup", "start": "09:30", "end": "09:55"},
@@ -29,8 +29,8 @@
     },
     {
       "time": "16:05",
-      "temp": "4°C", "cond": 2, "rise": "07:45", "set": "16:30",
-      "place": "BER", "tz": "UTC+1",
+      "temperature": "4°C", "condition": 2, "sunrise": "07:45", "sunset": "16:30",
+      "airport": "BER", "timezone": "UTC+1",
       "steps": 9876, "battery": 54,
       "events": [
         {"name": "Weekly planning", "start": "10:00", "end": "11:00"},
@@ -40,8 +40,8 @@
     },
     {
       "time": "23:10",
-      "temp": "12°C", "cond": 0, "rise": "06:30", "set": "19:10",
-      "place": "JFK", "tz": "UTC-5",
+      "temperature": "12°C", "condition": 0, "sunrise": "06:30", "sunset": "19:10",
+      "airport": "JFK", "timezone": "UTC-5",
       "steps": 12034, "battery": 23, "charging": true,
       "events": [
         {"name": "✈️ Flight to Lisbon", "start": "07:15", "end": "10:05", "day": 1}
